@@ -1,0 +1,26 @@
+﻿@page "/event"
+@page "/event-details"
+
+<div class="event-card">
+    @if (IsValidEvent())
+    {
+        <h2>@EventName</h2>
+        <p>Date: @EventDate.ToString("MMMM dd, yyyy")</p>
+        <p>Location: @EventLocation</p>
+    }
+    else
+    {
+        <p>Invalid event details provided.</p>
+    }
+</div>
+
+@code {
+    private string EventName = "Tech Conference 2025";
+    private DateTime EventDate = new DateTime(2025, 11, 15);
+    private string EventLocation = "San Francisco, CA";
+
+    private bool IsValidEvent()
+    {
+        return !string.IsNullOrWhiteSpace(EventName) && EventDate >= DateTime.Now && !string.IsNullOrWhiteSpace(EventLocation);
+    }
+}

@@ -1,0 +1,21 @@
+﻿<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="typeof(MainLayout)">
+            <p>Sorry, the page you requested could not be found.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
+
+@code {
+    // Removed unused properties and ensured minimal state management for production readiness.
+    private UserSession userSession = new UserSession();
+
+    public class UserSession
+    {
+        public bool IsLoggedIn { get; set; }
+        public string UserName { get; set; } = string.Empty;
+    }
+}

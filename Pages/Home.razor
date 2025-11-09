@@ -1,0 +1,97 @@
+﻿@page "/"
+@page "/event-list"
+
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Event List</PageTitle>
+
+<h1>Event List</h1>
+
+@if (events == null || !events.Any())
+{
+    <p>No events available.</p>
+}
+else
+{
+    <ul>
+        @foreach (var evt in events)
+        {
+            <li>
+                <h3>@evt.Name</h3>
+                <p>Date: @evt.Date.ToString("MMMM dd, yyyy")</p>
+                <p>Location: @evt.Location</p>
+            </li>
+        }
+    </ul>
+}
+
+<EditForm Model="registrationModel" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div>
+        <label for="name">Name:</label>
+        <InputText id="name" @bind-Value="registrationModel.Name" />
+    </div>
+
+    <div>
+        <label for="email">Email:</label>
+        <InputText id="email" @bind-Value="registrationModel.Email" />
+    </div>
+
+    <button type="submit">Register</button>
+</EditForm>
+
+<h2>Attendance Tracker</h2>
+<ul>
+    @foreach (var attendee in attendees)
+    {
+        <li>@attendee</li>
+    }
+</ul>
+
+@code {
+    private List<Event> events = new List<Event>(); // Initialize events to an empty list
+    private RegistrationModel registrationModel = new RegistrationModel
+    {
+        Name = string.Empty, // Initialize Name to an empty string
+        Email = string.Empty // Initialize Email to an empty string
+    };
+    private List<string> attendees = new List<string>();
+
+    protected override void OnInitialized()
+    {
+        // Mock data for demonstration
+        events = new List<Event>
+        {
+            new Event { Name = "Tech Conference 2025", Date = new DateTime(2025, 11, 15), Location = "San Francisco, CA" },
+            new Event { Name = "AI Summit 2025", Date = new DateTime(2025, 12, 5), Location = "New York, NY" }
+        };
+    }
+
+    private void HandleValidSubmit()
+    {
+        if (!string.IsNullOrWhiteSpace(registrationModel.Name) && !string.IsNullOrWhiteSpace(registrationModel.Email))
+        {
+            attendees.Add(registrationModel.Name);
+            registrationModel = new RegistrationModel(); // Reset form
+        }
+    }
+
+    private class Event
+    {
+        public string Name { get; set; } = string.Empty; // Initialize Name to an empty string
+        public DateTime Date { get; set; }
+        public string Location { get; set; } = string.Empty; // Initialize Location to an empty string
+    }
+
+    public class RegistrationModel
+    {
+        [Required]
+        public string Name { get; set; } = string.Empty; // Initialize Name to an empty string
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = string.Empty; // Initialize Email to an empty string
+    }
+}
